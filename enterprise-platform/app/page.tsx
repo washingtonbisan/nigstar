@@ -1,8 +1,15 @@
+"use client";
+
+import {
+  ClerkProvider,
+  Show,
+  SignInButton,
+  SignUpButton,
+  UserButton,
+} from "@clerk/nextjs";
+import { Button } from "@/components/ui/button";
+import ModeToggle from "@/components/ModeTuggle";
 export default function Home() {
   console.log("greatest tank battle");
-  return (
-    <div>
-      <h1>Hello Home page</h1>
-    </div>
-  );
+  return <h1> Hompage Content</h1>;
 }
