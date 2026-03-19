@@ -10,7 +10,6 @@ generator client {
 
 datasource db {
   provider = "postgresql"
- 
   
 }
 
@@ -85,7 +84,6 @@ model Like {
   @@unique([userId,postId]) // this prevents same user liking post twice
 }
 
-
 model Follows{
   followerId String
   followingId String
@@ -98,7 +96,6 @@ model Follows{
   @@index([followerId,followingId]) // composite index for faster queries
   @@id([followerId, followingId]) // composite primary key prevents duplicate follows
 }
-
 
 model Notification {
   id        String   @id @default(cuid())
@@ -118,8 +115,6 @@ model Notification {
 
   @@index([userId, createdAt])
 }
-
-
 
 enum NotificationType {
   LIKE     
