@@ -2,10 +2,8 @@
 
 import { prisma } from "@/lib/prisma";
 import { auth } from "@clerk/nextjs/server";
-// import prisma from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
 import { getDbUserId } from "./user.actions";
-// import { getDbUserId } from "./user.action";
 
 export async function getProfileByUsername(username: string) {
   try {
@@ -178,8 +176,6 @@ export async function updateProfile(formData: FormData) {
 }
 
 export async function isFollowing(userId: string) {
-  const { userId: currentUserId } = await auth();
-  if (!currentUserId) return false;
   try {
     const currentUserId = await getDbUserId();
     if (!currentUserId) return false;

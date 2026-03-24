@@ -6,16 +6,14 @@ import {
   getPosts,
   toggleLike,
 } from "@/actions/post.actions";
-// import { Post } from "@/lib/generated/prisma/client";
 import { SignInButton, useUser } from "@clerk/nextjs";
 import {
-  Flag,
   HeartIcon,
-  Link,
   LogInIcon,
   MessageCircleIcon,
   SendIcon,
 } from "lucide-react";
+import Link from "next/link";
 import React, { useState } from "react";
 import toast from "react-hot-toast";
 import { Card, CardContent } from "./ui/card";
@@ -48,7 +46,8 @@ function PostCard({ post, dbUserId }: { post: Post; dbUserId: string | null }) {
       setHasLiked((prev) => !prev);
       setOptimisticLikes((prev) => prev + (hasLiked ? -1 : 1));
       await toggleLike(post.id);
-    } catch (errror) {
+    } catch (error) {
+      // Revert on error
       setOptimisticLikes(post._count.likes);
       setHasLiked(post.likes.some((like) => like.userId === dbUserId));
     } finally {
@@ -57,7 +56,6 @@ function PostCard({ post, dbUserId }: { post: Post; dbUserId: string | null }) {
   };
 
   const handleAddComment = async () => {
-    // if (!newComment.trim() || isCommenting) return;
     if (!newComment.trim() || isCommenting) return;
     try {
       setIsCommenting(true);
@@ -74,18 +72,22 @@ function PostCard({ post, dbUserId }: { post: Post; dbUserId: string | null }) {
   };
 
   const handleDeletePost = async () => {
-    if (isDeleting) if (isDeleting) return;
+    if (isDeleting) return;
     try {
       setIsDeleting(true);
       const result = await deletePost(post.id);
-      if (result.success) toast.success("Post deleted successfully");
-      else throw new Error(result.error);
+      if (result?.success) {
+        toast.success("Post deleted successfully");
+      } else {
+        throw new Error(result?.error);
+      }
     } catch (error) {
       toast.error("Failed to delete post");
     } finally {
       setIsDeleting(false);
     }
   };
+
   return (
     <Card className="overflow-hidden">
       <CardContent className="p-4 sm:p-6">
@@ -103,12 +105,15 @@ function PostCard({ post, dbUserId }: { post: Post; dbUserId: string | null }) {
                 <div className="flex flex-col sm:flex-row sm:items-center sm:space-x-2 truncate">
                   <Link
                     href={`/profile/${post.author.username}`}
-                    className="font-semibold truncate"
+                    className="font-semibold truncate hover:underline"
                   >
                     {post.author.name}
                   </Link>
                   <div className="flex items-center space-x-2 text-sm text-muted-foreground">
-                    <Link href={`/profile/${post.author.username}`}>
+                    <Link
+                      href={`/profile/${post.author.username}`}
+                      className="hover:underline"
+                    >
                       @{post.author.username}
                     </Link>
                     <span>•</span>
@@ -182,7 +187,9 @@ function PostCard({ post, dbUserId }: { post: Post; dbUserId: string | null }) {
               onClick={() => setShowComments((prev) => !prev)}
             >
               <MessageCircleIcon
-                className={`size-5 ${showComments ? "fill-blue-500 text-blue-500" : ""}`}
+                className={`size-5 ${
+                  showComments ? "fill-blue-500 text-blue-500" : ""
+                }`}
               />
               <span>{post.comments.length}</span>
             </Button>
@@ -192,7 +199,6 @@ function PostCard({ post, dbUserId }: { post: Post; dbUserId: string | null }) {
           {showComments && (
             <div className="space-y-4 pt-4 border-t">
               <div className="space-y-4">
-                {/* DISPLAY COMMENTS */}
                 {post.comments.map((comment) => (
                   <div key={comment.id} className="flex space-x-3">
                     <Avatar className="size-8 flex-shrink-0">

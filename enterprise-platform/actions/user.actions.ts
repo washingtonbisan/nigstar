@@ -2,9 +2,7 @@
 
 import { prisma } from "@/lib/prisma";
 import { auth, currentUser } from "@clerk/nextjs/server";
-import { AArrowUp } from "lucide-react";
 import { revalidatePath } from "next/cache";
-import { use } from "react";
 
 export async function syncUser() {
   try {
@@ -12,7 +10,7 @@ export async function syncUser() {
     const user = await currentUser();
 
     if (!userId || !user) return;
-    // check if user exist
+
     const existingUser = await prisma.user.findUnique({
       where: {
         clerkId: userId,
@@ -24,7 +22,7 @@ export async function syncUser() {
     const dbUser = await prisma.user.create({
       data: {
         clerkId: userId,
-        name: `${user.firstName || ""} ${user.lastName || ""}`,
+        name: `${user.firstName || ""} ${user.lastName || ""}`.trim(),
         username:
           user.username ?? user.emailAddresses[0].emailAddress.split("@")[0],
         email: user.emailAddresses[0].emailAddress,
@@ -71,7 +69,6 @@ export async function getRandomUsers() {
 
     if (!userId) return [];
 
-    // get three random users, excluding ourselves and users we already follow
     const randomUsers = await prisma.user.findMany({
       where: {
         AND: [
@@ -114,6 +111,7 @@ export async function toggleFollow(targetUserId: string) {
     if (!userId) return;
 
     if (userId === targetUserId) throw new Error("You cannot follow yourself");
+
     const existingFollow = await prisma.follows.findUnique({
       where: {
         followerId_followingId: {
@@ -124,7 +122,6 @@ export async function toggleFollow(targetUserId: string) {
     });
 
     if (existingFollow) {
-      //unfollow
       await prisma.follows.delete({
         where: {
           followerId_followingId: {
@@ -134,7 +131,6 @@ export async function toggleFollow(targetUserId: string) {
         },
       });
     } else {
-      //follow
       await prisma.$transaction([
         prisma.follows.create({
           data: {
@@ -142,11 +138,10 @@ export async function toggleFollow(targetUserId: string) {
             followingId: targetUserId,
           },
         }),
-
         prisma.notification.create({
           data: {
             type: "FOLLOW",
-            userId: targetUserId, // user being followed
+            userId: targetUserId,
             creatorId: userId,
           },
         }),

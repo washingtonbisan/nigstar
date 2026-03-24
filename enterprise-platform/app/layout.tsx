@@ -6,7 +6,6 @@ import Navbar from "@/components/Navbar";
 import { ClerkProvider } from "@clerk/nextjs";
 import Sidebar from "@/components/Sidebar";
 import { Toaster } from "react-hot-toast";
-import { Toast } from "radix-ui";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -21,7 +20,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "NigStar",
   description:
-    "modern Social Media Application for blacks starting from Nigeria, Powered by NextJs",
+    "Modern Social Media Application for blacks starting from Nigeria, Powered by NextJs",
 };
 
 export default function RootLayout({
@@ -46,14 +45,14 @@ export default function RootLayout({
               <Navbar />
 
               <main className="py-8">
-                {/* container to center the content */}
-
                 <div className="max-w-7xl mx-auto px-4">
+                  {/* Fixed: Sidebar and children are now both inside the grid */}
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                    <Sidebar />
+                    <div className="lg:col-span-3">
+                      <Sidebar />
+                    </div>
+                    <div className="lg:col-span-9">{children}</div>
                   </div>
-
-                  <div className="lg:col-span-9">{children}</div>
                 </div>
               </main>
             </div>

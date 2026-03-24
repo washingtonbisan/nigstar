@@ -56,7 +56,7 @@ function MobileNavbar() {
               className="flex items-center gap-3 justify-start"
               asChild
             >
-              <Link href="/">
+              <Link href="/" onClick={() => setShowMobileMenu(false)}>
                 <HomeIcon className="w-4 h-4" />
                 Home
               </Link>
@@ -69,7 +69,10 @@ function MobileNavbar() {
                   className="flex items-center gap-3 justify-start"
                   asChild
                 >
-                  <Link href="/notifications">
+                  <Link
+                    href="/notifications"
+                    onClick={() => setShowMobileMenu(false)}
+                  >
                     <BellIcon className="w-4 h-4" />
                     Notifications
                   </Link>
@@ -79,7 +82,10 @@ function MobileNavbar() {
                   className="flex items-center gap-3 justify-start"
                   asChild
                 >
-                  <Link href="/profile">
+                  <Link
+                    href="/profile"
+                    onClick={() => setShowMobileMenu(false)}
+                  >
                     <UserIcon className="w-4 h-4" />
                     Profile
                   </Link>

@@ -1,23 +1,22 @@
-import { error } from "console";
-import { addYears } from "date-fns";
-
 interface Task {
   id: number;
   title: string;
   completed: boolean;
 }
+
 interface CreateTaskRequest {
   title: string;
 }
 
 let tasks: Task[] = [
-  { id: 1, title: "Learn Next Js", completed: false },
-  { id: 2, title: "Build A project", completed: false },
+  { id: 1, title: "Learn Next.js", completed: false },
+  { id: 2, title: "Build a project", completed: false },
 ];
 
 export async function GET() {
   return Response.json(tasks);
 }
+
 export async function POST(request: Request) {
   try {
     const body: CreateTaskRequest = await request.json();

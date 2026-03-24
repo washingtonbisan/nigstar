@@ -14,7 +14,7 @@ function FollowButton({ userId }: { userId: string }) {
 
     try {
       await toggleFollow(userId);
-      toast.success("user followed succesfully");
+      toast.success("User followed successfully");
     } catch (error) {
       toast.error("Error following user");
     } finally {
@@ -24,17 +24,15 @@ function FollowButton({ userId }: { userId: string }) {
 
   return (
     <Button
-      size={"sm"}
-      variant={"secondary"}
+      size="sm"
+      variant="secondary"
       onClick={handleFollow}
       disabled={isLoading}
       className="w-20"
     >
-      {isLoading ? <Loader2Icon className="size-4 animate-spin" /> : "follow"}
+      {isLoading ? <Loader2Icon className="size-4 animate-spin" /> : "Follow"}
     </Button>
   );
-
-  //   return <Button></Button>;
 }
 
 export default FollowButton;
